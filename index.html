@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estúdio de Anime com Claude Opus 5.6 · 12 Repositórios GitHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --paper: #ffffff;
+      --chrome: #faf9f7;
+      --ink: #171614;
+      --ink-soft: #44403c;
+      --ink-muted: #78716c;
+      --accent: #b84a27;
+      --border: #e3dfd7;
+      --border-strong: #d4cfc5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 11mm 14mm 11mm;
+      background: #f5f3ef;
+      @bottom-left {
+        content: "Estúdio de Anime com Claude Opus 5.6 · 12 Repositórios GitHub";
+        font-family: "Inter", sans-serif;
+        font-size: 7.2pt;
+        color: #78716c;
+      }
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: "Inter", sans-serif;
+        font-size: 7.2pt;
+        color: #78716c;
+      }
+    }
+
+    /* Web toolbar (hidden on print/PDF) */
+    .web-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 243, 239, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .web-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .web-brand {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .web-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-dl {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+    .btn-sec {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+
+    .sheet {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+
+    /* Cover */
+    .cover {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 6px 20px rgba(23, 22, 20, 0.05);
+      break-after: page;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .cover h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 27pt;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--ink);
+      max-width: 74%;
+    }
+
+    .cover-date {
+      text-align: right;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 8.4pt;
+      line-height: 1.35;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cover-lead {
+      margin: 12px 0 16px;
+      font-size: 8.9pt;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 94%;
+    }
+
+    .cover-showcase {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mini-win {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .mini-win img {
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-caption {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--chrome);
+      font-size: 7.5pt;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .mini-caption strong {
+      color: var(--ink);
+    }
+
+    .cover-guide {
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cover-guide h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 7.8pt;
+      line-height: 1.46;
+      color: var(--ink-soft);
+    }
+    .steps-list li {
+      margin-bottom: 5px;
+    }
+    .steps-list strong {
+      color: var(--ink);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .kpi {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .kpi-num {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 12pt;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      font-size: 6.7pt;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .cover-footer {
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .cf-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 9pt;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 7.2pt;
+    }
+    .bar-label {
+      color: var(--ink-soft);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .bar-track {
+      height: 7px;
+      background: #e9e5de;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.ink { background: var(--ink); }
+    .bar-val {
+      text-align: right;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .idx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4.5px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 7.6pt;
+    }
+    .idx-row:last-child { border-bottom: none; }
+    .idx-title { font-weight: 500; color: var(--ink); }
+    .idx-count { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .cover-source {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 7.1pt;
+      color: var(--ink-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .cover-source a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Chapters */
+    .chapter {
+      break-before: page;
+      margin-top: 28px;
+    }
+
+    .chapter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid var(--ink);
+      break-after: avoid;
+    }
+
+    .chapter-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 15pt;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .chapter-sub {
+      font-size: 7.8pt;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
+    }
+
+    .chapter-count {
+      font-size: 7.6pt;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chapter-summary {
+      font-size: 8.1pt;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin: 9px 0 11px;
+      break-after: avoid;
+    }
+
+    /* macOS Window Cards */
+    .win-card {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(23, 22, 20, 0.045);
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .win-card.featured {
+      margin-bottom: 11px;
+    }
+
+    .win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--chrome);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 9px;
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.red { background: #e86a5e; }
+    .dot.yellow { background: #e9b949; }
+    .dot.green { background: #52b765; }
+
+    .win-url {
+      flex: 1;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e9e5de;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 6.7pt;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .win-stars {
+      font-size: 6.9pt;
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .win-card.featured .win-body {
+      display: grid;
+      grid-template-columns: 47% 1fr;
+      align-items: stretch;
+    }
+
+    .win-shot {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f5f0 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .win-card.featured .win-shot {
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+
+    .win-shot.has-banner img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 8.5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .native-card {
+      padding: 13px 13px 11px;
+      min-height: 108px;
+    }
+    .native-card.featured-shot {
+      padding: 18px 16px 14px;
+      min-height: 170px;
+    }
+
+    .native-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .owner-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .native-owner {
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .native-repo {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 12pt;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .native-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .topic-chip {
+      font-size: 6.5pt;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: #f5f3ef;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+    .lang-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 6.8pt;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .lang-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .lang-row .sep { color: var(--border-strong); }
+
+    .lang-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.5px;
+    }
+
+    .win-info {
+      padding: 10px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .win-card.featured .win-info {
+      padding: 12px 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .card-index {
+      font-family: "Inter", sans-serif;
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 10.2pt;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .win-card.featured .card-title {
+      font-size: 12.2pt;
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      font-size: 7.8pt;
+      line-height: 1.46;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .redirect-note {
+      font-size: 6.7pt;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .chip {
+      font-size: 6.6pt;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: #f5f3ef;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    .when-box {
+      background: #f8f6f2;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 7.4pt;
+      line-height: 1.42;
+      color: var(--ink-soft);
+    }
+    .when-box strong {
+      color: var(--ink);
+    }
+
+    .deliver-list {
+      margin: 0;
+      padding-left: 13px;
+      font-size: 7.4pt;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+    .deliver-list li {
+      margin-bottom: 2px;
+    }
+    .deliver-list li::marker {
+      color: var(--accent);
+    }
+
+    .cmd-inline {
+      margin-top: auto;
+      display: block;
+      background: #171614;
+      color: #f5f3ef;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 6.5pt;
+      padding: 5.5px 7px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .win-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Final Reference Page */
+    .ref-box {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
+      break-inside: avoid;
+    }
+    .ref-box h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 0 0 7px;
+      color: var(--ink);
+    }
+    .ref-box p {
+      font-size: 7.8pt;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin: 0 0 8px;
+    }
+
+    pre.clone-block {
+      background: #171614;
+      color: #f5f3ef;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 7pt;
+      line-height: 1.5;
+      padding: 11px 13px;
+      border-radius: 8px;
+      margin: 0;
+      overflow-x: auto;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.4pt;
+    }
+    table.ref-table th, table.ref-table td {
+      text-align: left;
+      padding: 5.5px 7px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ref-table th {
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--chrome);
+    }
+    table.ref-table td {
+      color: var(--ink-soft);
+    }
+
+    .cuts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .cut-card {
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .cut-card .cut-num {
+      font-size: 6.7pt;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .cut-card .cut-name {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 9.2pt;
+      margin: 1px 0 3px;
+      color: var(--ink);
+    }
+    .cut-card p {
+      font-size: 7.1pt;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    @media print {
+      .web-bar { display: none !important; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      .chapter {
+        margin-top: 0;
+      }
+      .cover {
+        box-shadow: none;
+      }
+      .win-card {
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .cover-top { flex-direction: column; align-items: flex-start; }
+      .cover h1 { max-width: 100%; font-size: 22pt; }
+      .cover-showcase, .cover-footer, .win-card.featured .win-body, .win-grid, .cuts-grid {
+        grid-template-columns: 1fr;
+      }
+      .win-card.featured .win-shot {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="web-bar">
+    <div class="web-bar-inner">
+      <div class="web-brand">Estúdio de Anime · 12 Repos GitHub</div>
+      <div class="web-actions">
+        <a class="btn-sec" href="#referencia">Comandos git</a>
+        <a class="btn-dl" href="estudio-anime-12-repos-de1lymoon-pt-br.pdf" download>Baixar PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <!-- CAPA -->
+    <section class="cover">
+      <div class="cover-top">
+        <h1>Estúdio de Anime com Claude Opus 5.6</h1>
+        <div class="cover-date">12 repositórios<br />27 dez 2026</div>
+      </div>
+
+      <p class="cover-lead">
+        Catálogo em português baseado no post de Alex (<strong>@de1lymoon</strong>) no X. Os 12 repositórios open source estão organizados nas 4 etapas reais de produção de um anime (<strong>Storyboard</strong>, <strong>Keyframes</strong>, <strong>Tinta e Cor</strong> e <strong>Composição</strong>) para montar um corte de 30 segundos com apoio do Claude Opus 5.6.
+      </p>
+
+      <div class="cover-showcase">
+        <div class="mini-win">
+          <div class="win-bar">
+            <div class="win-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="win-url">github.com/Comfy-Org/ComfyUI</span>
+            <span class="win-stars">153.804 ★</span>
+          </div>
+          <img src="media/banners/comfy-org__comfyui.jpg" alt="Banner oficial do ComfyUI" />
+          <div class="mini-caption">
+            <strong>Motor central do pipeline:</strong> ComfyUI conecta IP-Adapter, ToonCrafter e LTX-Video em grafos de nós reproduzíveis que o agente consegue ler, ajustar e executar localmente.
+          </div>
+        </div>
+
+        <div class="cover-guide">
+          <div>
+            <h2>Como montar um corte de 30 s</h2>
+            <ol class="steps-list" style="margin-top:8px;">
+              <li><strong>Planeje os planos</strong> no Storyboarder e fixe o visual do personagem com IP-Adapter.</li>
+              <li><strong>Anime os trechos</strong> no FramePack, gere intermediários com ToonCrafter e ajuste fluidez via Practical-RIFE.</li>
+              <li><strong>Finalize traço e cor</strong> no OpenToonz, recorte com anime-segmentation e pinte via AniDoc.</li>
+              <li><strong>Componha o corte</strong> no Natron, faça upscale com waifu2x e complete tomadas no LTX-Video.</li>
+            </ol>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-num">12</div>
+              <div class="kpi-lbl">repositórios</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-num">246k</div>
+              <div class="kpi-lbl">estrelas totais</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-num">4</div>
+              <div class="kpi-lbl">etapas de estúdio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <div>
+          <h3 class="cf-title">Estrelas no GitHub por etapa</h3>
+          
+    <div class="bar-row">
+      <div class="bar-label">01 · Storyboard</div>
+      <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div>
+      <div class="bar-val">165k</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">02 · Keyframes</div>
+      <div class="bar-track"><div class="bar-fill ink" style="width:15%"></div></div>
+      <div class="bar-val">25,0k</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">03 · Tinta e Cor</div>
+      <div class="bar-track"><div class="bar-fill ink" style="width:6%"></div></div>
+      <div class="bar-val">10,2k</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">04 · Composição</div>
+      <div class="bar-track"><div class="bar-fill ink" style="width:28%"></div></div>
+      <div class="bar-val">46,1k</div>
+    </div>
+        </div>
+        <div>
+          <h3 class="cf-title">Índice do catálogo</h3>
+          
+    <a class="idx-row" href="#storyboard">
+      <span class="idx-title">01 · Storyboard</span>
+      <span class="idx-count">3 repos</span>
+    </a>
+    <a class="idx-row" href="#keyframes">
+      <span class="idx-title">02 · Keyframes</span>
+      <span class="idx-count">3 repos</span>
+    </a>
+    <a class="idx-row" href="#ink_color">
+      <span class="idx-title">03 · Tinta e Cor (Ink &amp; Color)</span>
+      <span class="idx-count">3 repos</span>
+    </a>
+    <a class="idx-row" href="#composite">
+      <span class="idx-title">04 · Composição (Composite)</span>
+      <span class="idx-count">3 repos</span>
+    </a>
+          <a class="idx-row" href="#referencia">
+            <span class="idx-title">05 · Comandos git e notas do vídeo</span>
+            <span class="idx-count">Guia rápido</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cover-source">
+        <span>Fonte: <a href="https://x.com/de1lymoon/status/2137302400721379668" target="_blank" rel="noopener">x.com/de1lymoon/status/2137302400721379668</a> · 113,3 mil visualizações e 2.108 salvamentos na captura</span>
+        <span>Dados do GitHub coletados em 29/12/2026</span>
+      </div>
+    </section>
+
+    
+    <section class="chapter" id="storyboard">
+      <header class="chapter-head">
+        <div>
+          <h2 class="chapter-title">01 · Storyboard</h2>
+          <p class="chapter-sub">Estrutura de cenas, consistência visual de personagem e orquestração por nós.</p>
+        </div>
+        <div class="chapter-count">3 repositórios</div>
+      </header>
+      <p class="chapter-summary">Transforme o roteiro em quadros rápidos, fixe o visual do protagonista com uma referência e conecte os modelos em um fluxo visual reutilizável.</p>
+      
+    <article class="win-card featured">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">github.com/Comfy-Org/ComfyUI</a>
+        <span class="win-stars">153.804 ★</span>
+      </div>
+      <div class="win-body">
+        
+        <div class="win-shot has-banner featured-shot">
+          <img src="media/banners/comfy-org__comfyui.jpg" alt="Banner oficial de Comfy-Org/ComfyUI" />
+          <div class="lang-strip" style="background:#3572a5"></div>
+        </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">01</span>
+            <h3 class="card-title">ComfyUI</h3>
+          </div>
+          <p class="card-desc">Interface gráfica, API e backend modular baseado em grafo de nós para modelos de difusão. Funciona como o motor central do estúdio para ligar geração de imagem, controle de pose e vídeo em um único fluxo reproduzível.</p>
+          
+          <div class="chip-group"><span class="chip">Pipeline por nós</span><span class="chip">Inferência local</span><span class="chip">Imagem e vídeo</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Quando precisar conectar múltiplos modelos (IP-Adapter, ToonCrafter, LTX-Video) em uma esteira repetível.
+          </div>
+          <ul class="deliver-list"><li>Workflows salvos em JSON que o Claude pode revisar e ajustar</li><li>Processamento local em lote sem depender de interface manual</li><li>Suporte a centenas de nós comunitários de anime e vídeo</li></ul>
+          <code class="cmd-inline">git clone https://github.com/Comfy-Org/ComfyUI.git</code>
+        </div>
+      </div>
+    </article>
+      <div class="win-grid">
+        
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/wonderunit/storyboarder" target="_blank" rel="noopener">github.com/wonderunit/storyboarder</a>
+        <span class="win-stars">4.084 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/wonderunit.png" alt="wonderunit" />
+        <div class="native-title-block">
+          <div class="native-owner">wonderunit /</div>
+          <div class="native-repo">storyboarder</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">drawing</span><span class="topic-chip">filmmaking</span><span class="topic-chip">fountain</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#d9b41e"></span>
+          <span>JavaScript</span>
+          
+          <span class="sep">·</span><span>Atualizado 2024-03</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#d9b41e"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">02</span>
+            <h3 class="card-title">storyboarder</h3>
+          </div>
+          <p class="card-desc">Software de storyboard pensado para desenhar tão rápido quanto bonecos palito. Permite validar enquadramento, ritmo e sequência de planos antes de gastar GPU gerando frames.</p>
+          
+          <div class="chip-group"><span class="chip">Roteiro visual</span><span class="chip">Enquadramento</span><span class="chip">Ritmo de corte</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> No início de cada cena, para definir quantos planos o corte de 30 segundos terá.
+          </div>
+          <ul class="deliver-list"><li>Quadros sequenciais com tempo de tela e notas de câmera</li><li>Exportação organizada para servir de base aos keyframes</li></ul>
+          <code class="cmd-inline">git clone https://github.com/wonderunit/storyboarder.git</code>
+        </div>
+      </div>
+    </article>
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/tencent-ailab/IP-Adapter" target="_blank" rel="noopener">github.com/tencent-ailab/IP-Adapter</a>
+        <span class="win-stars">6.760 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/tencent-ailab.png" alt="tencent-ailab" />
+        <div class="native-title-block">
+          <div class="native-owner">tencent-ailab /</div>
+          <div class="native-repo">IP-Adapter</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">Consistência</span><span class="topic-chip">Image prompt</span><span class="topic-chip">Referência única</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#d96b27"></span>
+          <span>Jupyter Notebook</span>
+          <span class="sep">·</span><span>Apache-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2024-06</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#d96b27"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">03</span>
+            <h3 class="card-title">IP-Adapter</h3>
+          </div>
+          <p class="card-desc">Adaptador leve de prompt de imagem para modelos de difusão pré-treinados. Mantém rosto, roupa e estilo do mesmo personagem usando apenas uma imagem de referência.</p>
+          
+          <div class="chip-group"><span class="chip">Consistência</span><span class="chip">Image prompt</span><span class="chip">Referência única</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Sempre que o personagem mudar de ângulo ou cenário e não puder perder a identidade.
+          </div>
+          <ul class="deliver-list"><li>Variações de pose e cena preservando traços do personagem</li><li>Integração direta em nós do ComfyUI e Diffusers</li></ul>
+          <code class="cmd-inline">git clone https://github.com/tencent-ailab/IP-Adapter.git</code>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+    <section class="chapter" id="keyframes">
+      <header class="chapter-head">
+        <div>
+          <h2 class="chapter-title">02 · Keyframes</h2>
+          <p class="chapter-sub">Intermediários de animação, geração de vídeo longo e suavização de movimento.</p>
+        </div>
+        <div class="chapter-count">3 repositórios</div>
+      </header>
+      <p class="chapter-summary">Saia de dois desenhos-chave ou de uma única imagem estática para planos contínuos com movimento fluido, mesmo em placa de vídeo doméstica.</p>
+      
+    <article class="win-card featured">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/lllyasviel/FramePack" target="_blank" rel="noopener">github.com/lllyasviel/FramePack</a>
+        <span class="win-stars">17.622 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card featured-shot">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/lllyasviel.png" alt="lllyasviel" />
+        <div class="native-title-block">
+          <div class="native-owner">lllyasviel /</div>
+          <div class="native-repo">FramePack</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">Image-to-video</span><span class="topic-chip">Baixa VRAM</span><span class="topic-chip">Vídeos longos</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#3572a5"></span>
+          <span>Python</span>
+          <span class="sep">·</span><span>Apache-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2025-10</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#3572a5"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">04</span>
+            <h3 class="card-title">FramePack</h3>
+          </div>
+          <p class="card-desc">Arquitetura criada para tornar difusão de vídeo viável em hardware doméstico. Comprime o contexto temporal para transformar uma imagem em vídeos mais longos com menor consumo de VRAM.</p>
+          
+          <div class="chip-group"><span class="chip">Image-to-video</span><span class="chip">Baixa VRAM</span><span class="chip">Vídeos longos</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Para animar tomadas contínuas diretamente na sua própria GPU a partir de um frame aprovado.
+          </div>
+          <ul class="deliver-list"><li>Clipes longos e coerentes a partir de uma única ilustração</li><li>Uso prático de memória em placas domésticas</li></ul>
+          <code class="cmd-inline">git clone https://github.com/lllyasviel/FramePack.git</code>
+        </div>
+      </div>
+    </article>
+      <div class="win-grid">
+        
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/Doubiiu/ToonCrafter" target="_blank" rel="noopener">github.com/Doubiiu/ToonCrafter</a>
+        <span class="win-stars">6.213 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/doubiiu.png" alt="Doubiiu" />
+        <div class="native-title-block">
+          <div class="native-owner">Doubiiu /</div>
+          <div class="native-repo">ToonCrafter</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">In-betweening</span><span class="topic-chip">Anime 2D</span><span class="topic-chip">SIGGRAPH Asia</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#3572a5"></span>
+          <span>Python</span>
+          <span class="sep">·</span><span>Apache-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2025-03</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#3572a5"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">05</span>
+            <h3 class="card-title">ToonCrafter</h3>
+          </div>
+          <p class="card-desc">Modelo generativo (SIGGRAPH Asia 2024) especializado em interpolação de desenhos animados. Cria os quadros intermediários (in-betweening) entre dois frames desenhados.</p>
+          
+          <div class="chip-group"><span class="chip">In-betweening</span><span class="chip">Anime 2D</span><span class="chip">SIGGRAPH Asia</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Quando você tem o desenho inicial e o desenho final da ação e precisa preencher o meio.
+          </div>
+          <ul class="deliver-list"><li>Transições suaves entre poses-chave de estilo cartoon e anime</li><li>Redução drástica do trabalho manual quadro a quadro</li></ul>
+          <code class="cmd-inline">git clone https://github.com/Doubiiu/ToonCrafter.git</code>
+        </div>
+      </div>
+    </article>
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/hzwer/Practical-RIFE" target="_blank" rel="noopener">github.com/hzwer/Practical-RIFE</a>
+        <span class="win-stars">1.116 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/hzwer.png" alt="hzwer" />
+        <div class="native-title-block">
+          <div class="native-owner">hzwer /</div>
+          <div class="native-repo">Practical-RIFE</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">Interpolação</span><span class="topic-chip">Fluidez</span><span class="topic-chip">Pós-processamento</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#3572a5"></span>
+          <span>Python</span>
+          <span class="sep">·</span><span>MIT</span>
+          <span class="sep">·</span><span>Atualizado 2026-12</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#3572a5"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">06</span>
+            <h3 class="card-title">Practical-RIFE</h3>
+          </div>
+          <p class="card-desc">Abordagem prática de interpolação de quadros em tempo real (RIFE). Eleva a fluidez de movimento e ajuda a acertar a cadência entre 12 fps (on twos) e 24 fps ou mais.</p>
+          
+          <div class="chip-group"><span class="chip">Interpolação</span><span class="chip">Fluidez</span><span class="chip">Pós-processamento</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Quando um plano animado parecer travado e precisar de movimento mais contínuo.
+          </div>
+          <ul class="deliver-list"><li>Duplicação ou aumento de taxa de quadros mantendo nitidez</li><li>Execução leve em vídeos já renderizados</li></ul>
+          <code class="cmd-inline">git clone https://github.com/hzwer/Practical-RIFE.git</code>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+    <section class="chapter" id="ink_color">
+      <header class="chapter-head">
+        <div>
+          <h2 class="chapter-title">03 · Tinta e Cor (Ink &amp; Color)</h2>
+          <p class="chapter-sub">Animação 2D de estúdio, recorte limpo de personagens e colorização guiada.</p>
+        </div>
+        <div class="chapter-count">3 repositórios</div>
+      </header>
+      <p class="chapter-summary">Finalize a arte-final com ferramenta clássica de animação 2D, separe o personagem do cenário e aplique paleta fiel a partir de uma referência.</p>
+      
+    <article class="win-card featured">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/opentoonz/opentoonz" target="_blank" rel="noopener">github.com/opentoonz/opentoonz</a>
+        <span class="win-stars">8.669 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card featured-shot">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/opentoonz.png" alt="opentoonz" />
+        <div class="native-title-block">
+          <div class="native-owner">opentoonz /</div>
+          <div class="native-repo">opentoonz</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">Estúdio 2D</span><span class="topic-chip">X-sheet</span><span class="topic-chip">Pintura e traço</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#c84670"></span>
+          <span>C++</span>
+          
+          <span class="sep">·</span><span>Atualizado 2026-12</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#c84670"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">07</span>
+            <h3 class="card-title">opentoonz</h3>
+          </div>
+          <p class="card-desc">Software completo e open source de animação 2D, usado como base em estúdios profissionais. Cobre desenho vetorial e raster, x-sheet, pintura, câmera multiplanos e efeitos.</p>
+          
+          <div class="chip-group"><span class="chip">Estúdio 2D</span><span class="chip">X-sheet</span><span class="chip">Pintura e traço</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Para desenhar, corrigir quadros à mão, organizar camadas e dar acabamento real de animação 2D.
+          </div>
+          <ul class="deliver-list"><li>Controle clássico de animação quadro a quadro</li><li>Integração de limpeza de traço, paleta e composição 2D</li><li>Ferramenta gratuita sem licença recorrente</li></ul>
+          <code class="cmd-inline">git clone https://github.com/opentoonz/opentoonz.git</code>
+        </div>
+      </div>
+    </article>
+      <div class="win-grid">
+        
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/SkyTNT/anime-segmentation" target="_blank" rel="noopener">github.com/SkyTNT/anime-segmentation</a>
+        <span class="win-stars">891 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/skytnt.png" alt="SkyTNT" />
+        <div class="native-title-block">
+          <div class="native-owner">SkyTNT /</div>
+          <div class="native-repo">anime-segmentation</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">anime</span><span class="topic-chip">segmentation</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#3572a5"></span>
+          <span>Python</span>
+          <span class="sep">·</span><span>Apache-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2025-05</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#3572a5"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">08</span>
+            <h3 class="card-title">anime-segmentation</h3>
+          </div>
+          <p class="card-desc">Modelo de segmentação de alta precisão treinado especificamente para personagens de anime. Separa cabelo, traço fino e silhueta do fundo sem exigir recorte manual.</p>
+          
+          <div class="chip-group"><span class="chip">Segmentação</span><span class="chip">Recorte alfa</span><span class="chip">Traço anime</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Para isolar o personagem antes de trocar o cenário ou compor efeitos atrás dele.
+          </div>
+          <ul class="deliver-list"><li>Máscaras limpas em fundo transparente para camadas de composição</li><li>Melhor preservação de bordas e linhas finas de anime</li></ul>
+          <code class="cmd-inline">git clone https://github.com/SkyTNT/anime-segmentation.git</code>
+        </div>
+      </div>
+    </article>
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/robbyant-research/AniDoc" target="_blank" rel="noopener">github.com/robbyant-research/AniDoc</a>
+        <span class="win-stars">630 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/robbyant-research.png" alt="robbyant-research" />
+        <div class="native-title-block">
+          <div class="native-owner">robbyant-research /</div>
+          <div class="native-repo">AniDoc</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">Colorização</span><span class="topic-chip">Line art</span><span class="topic-chip">CVPR 2025</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#3572a5"></span>
+          <span>Python</span>
+          <span class="sep">·</span><span>Apache-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2025-04</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#3572a5"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">09</span>
+            <h3 class="card-title">AniDoc</h3>
+          </div>
+          <p class="card-desc">Implementação oficial do paper CVPR 2025 AniDoc (anteriormente listado como yihao-meng/AniDoc e redirecionado para robbyant-research/AniDoc). Coloriza arte-final a partir de uma imagem colorida de referência.</p>
+          <div class="redirect-note">Link no post original: yihao-meng/AniDoc (redireciona para este repositório).</div>
+          <div class="chip-group"><span class="chip">Colorização</span><span class="chip">Line art</span><span class="chip">CVPR 2025</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Quando o traço estiver pronto em preto e branco e você quiser colorir a sequência inteira com consistência.
+          </div>
+          <ul class="deliver-list"><li>Pintura guiada mantendo cores de pele, cabelo e roupa entre frames</li><li>Redução de cintilação (flicker) ao colorir tomadas curtas</li></ul>
+          <code class="cmd-inline">git clone https://github.com/robbyant-research/AniDoc.git</code>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+    <section class="chapter" id="composite">
+      <header class="chapter-head">
+        <div>
+          <h2 class="chapter-title">04 · Composição (Composite)</h2>
+          <p class="chapter-sub">Camadas finais, aumento de resolução para traço anime e geração rápida de tomadas.</p>
+        </div>
+        <div class="chapter-count">3 repositórios</div>
+      </header>
+      <p class="chapter-summary">Gere tomadas complementares com rapidez, escale o traço sem borrões e una todas as camadas no corte final de 30 segundos.</p>
+      
+    <article class="win-card featured">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/nagadomi/waifu2x" target="_blank" rel="noopener">github.com/nagadomi/waifu2x</a>
+        <span class="win-stars">28.271 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card featured-shot">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/nagadomi.png" alt="nagadomi" />
+        <div class="native-title-block">
+          <div class="native-owner">nagadomi /</div>
+          <div class="native-repo">waifu2x</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">super-resolution</span><span class="topic-chip">torch</span><span class="topic-chip">waifu2x</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#1e3a8a"></span>
+          <span>Lua</span>
+          <span class="sep">·</span><span>MIT</span>
+          <span class="sep">·</span><span>Atualizado 2023-05</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#1e3a8a"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">10</span>
+            <h3 class="card-title">waifu2x</h3>
+          </div>
+          <p class="card-desc">Clássico de super-resolução e redução de ruído calibrado para arte em estilo anime. Aumenta a resolução preservando linhas limpas e áreas de cor chapada.</p>
+          
+          <div class="chip-group"><span class="chip">Upscale anime</span><span class="chip">Denoise</span><span class="chip">Super-resolução</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Na etapa final, para levar frames pequenos ou ruidosos até resolução nítida de entrega.
+          </div>
+          <ul class="deliver-list"><li>Ampliação 2x sem halo artificial nem borrão em contornos</li><li>Remoção de artefatos de compressão em imagens de anime</li><li>Referência consolidada com mais de 28 mil estrelas no GitHub</li></ul>
+          <code class="cmd-inline">git clone https://github.com/nagadomi/waifu2x.git</code>
+        </div>
+      </div>
+    </article>
+      <div class="win-grid">
+        
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/Lightricks/LTX-Video" target="_blank" rel="noopener">github.com/Lightricks/LTX-Video</a>
+        <span class="win-stars">11.902 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/lightricks.png" alt="Lightricks" />
+        <div class="native-title-block">
+          <div class="native-owner">Lightricks /</div>
+          <div class="native-repo">LTX-Video</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">diffusion-models</span><span class="topic-chip">dit</span><span class="topic-chip">image-to-video</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#3572a5"></span>
+          <span>Python</span>
+          <span class="sep">·</span><span>Apache-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2026-12</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#3572a5"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">11</span>
+            <h3 class="card-title">LTX-Video</h3>
+          </div>
+          <p class="card-desc">Repositório oficial do modelo LTX-Video para geração de vídeo a partir de texto e imagem. Focado em velocidade de inferência para testar enquadramentos e produzir tomadas rapidamente.</p>
+          
+          <div class="chip-group"><span class="chip">Text-to-video</span><span class="chip">Image-to-video</span><span class="chip">Velocidade</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Para gerar tomadas extras, planos de atmosfera ou rascunhos em vídeo com resposta rápida.
+          </div>
+          <ul class="deliver-list"><li>Testes velozes de câmera, iluminação e ação</li><li>Suporte tanto a texto para vídeo quanto imagem para vídeo</li></ul>
+          <code class="cmd-inline">git clone https://github.com/Lightricks/LTX-Video.git</code>
+        </div>
+      </div>
+    </article>
+    <article class="win-card">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <a class="win-url" href="https://github.com/NatronGitHub/Natron" target="_blank" rel="noopener">github.com/NatronGitHub/Natron</a>
+        <span class="win-stars">5.908 ★</span>
+      </div>
+      <div class="win-body">
+        
+    <div class="win-shot native-card">
+      <div class="native-top">
+        <img class="owner-avatar" src="media/avatars/natrongithub.png" alt="NatronGitHub" />
+        <div class="native-title-block">
+          <div class="native-owner">NatronGitHub /</div>
+          <div class="native-repo">Natron</div>
+        </div>
+      </div>
+      <div class="native-meta">
+        <div class="topic-row"><span class="topic-chip">Composição</span><span class="topic-chip">Grafo de nós</span><span class="topic-chip">Camadas finais</span></div>
+        <div class="lang-row">
+          <span class="lang-dot" style="background:#c84670"></span>
+          <span>C++</span>
+          <span class="sep">·</span><span>GPL-2.0</span>
+          <span class="sep">·</span><span>Atualizado 2026-12</span>
+        </div>
+      </div>
+      <div class="lang-strip" style="background:#c84670"></div>
+    </div>
+        <div class="win-info">
+          <div class="card-head">
+            <span class="card-index">12</span>
+            <h3 class="card-title">Natron</h3>
+          </div>
+          <p class="card-desc">Software open source de composição de vídeo baseado em nós, com fluxo semelhante ao Nuke e ao After Effects. Junta personagens recortados, cenários, iluminação e cor.</p>
+          
+          <div class="chip-group"><span class="chip">Composição</span><span class="chip">Grafo de nós</span><span class="chip">Camadas finais</span></div>
+          <div class="when-box">
+            <strong>Quando usar:</strong> Na reta final, para empilhar fundo, personagem, brilho, partículas e exportação do corte.
+          </div>
+          <ul class="deliver-list"><li>Árvore de nós clara para ajustes finos de cor e profundidade</li><li>Composição não destrutiva de todas as camadas do episódio</li></ul>
+          <code class="cmd-inline">git clone https://github.com/NatronGitHub/Natron.git</code>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <!-- PÁGINA FINAL: GUIA RÁPIDO -->
+    <section class="chapter" id="referencia">
+      <header class="chapter-head">
+        <div>
+          <h2 class="chapter-title">05 · Comandos git e notas do vídeo demo</h2>
+          <p class="chapter-sub">Referência rápida para clonar os 12 repositórios e comparar as ferramentas citadas no vídeo.</p>
+        </div>
+        <div class="chapter-count">Referência</div>
+      </header>
+
+      <div class="ref-box" style="margin-top:11px;">
+        <h3>Clonar os 12 repositórios por etapa</h3>
+        <p>Use os comandos abaixo em uma pasta de trabalho dedicada. Cada repositório tem seus próprios requisitos de Python, GPU ou instalador desktop, portanto siga o README individual antes de rodar.</p>
+        <pre class="clone-block"># 01 STORYBOARD
+git clone https://github.com/Comfy-Org/ComfyUI.git
+git clone https://github.com/wonderunit/storyboarder.git
+git clone https://github.com/tencent-ailab/IP-Adapter.git
+
+# 02 KEYFRAMES
+git clone https://github.com/lllyasviel/FramePack.git
+git clone https://github.com/Doubiiu/ToonCrafter.git
+git clone https://github.com/hzwer/Practical-RIFE.git
+
+# 03 TINTA E COR (INK &amp; COLOR)
+git clone https://github.com/opentoonz/opentoonz.git
+git clone https://github.com/SkyTNT/anime-segmentation.git
+git clone https://github.com/robbyant-research/AniDoc.git
+
+# 04 COMPOSIÇÃO (COMPOSITE)
+git clone https://github.com/nagadomi/waifu2x.git
+git clone https://github.com/Lightricks/LTX-Video.git
+git clone https://github.com/NatronGitHub/Natron.git</pre>
+      </div>
+
+      <div class="ref-box">
+        <h3>Cortes exibidos no vídeo de 30 segundos (24 fps · on twos)</h3>
+        <p>No vídeo anexado ao post, o autor mostra um mockup de estúdio chamado Opus 5.6 Anime Factory com três cortes curtos de demonstração (crédito na tela: @SENDIIKAS):</p>
+        <div class="cuts-grid">
+          <div class="cut-card">
+            <div class="cut-num">CUT 01 / 03</div>
+            <div class="cut-name">Corner Pocket</div>
+            <p>Cena em bar iluminado: personagem de camisa listrada verde e creme com um pente no bolso juntando as mãos.</p>
+          </div>
+          <div class="cut-card">
+            <div class="cut-num">CUT 02 / 03</div>
+            <div class="cut-name">Last Dance</div>
+            <p>Prompt exibido: batalha de dança em um ringue esfumaçado sob holofotes, com um chute em câmera lenta.</p>
+          </div>
+          <div class="cut-card">
+            <div class="cut-num">CUT 03 / 03</div>
+            <div class="cut-name">Moon Duel</div>
+            <p>Prompt exibido: duelo de um ninja mascarado contra um adversário verde sob a lua cheia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-box">
+        <h3>Links do texto vs rótulos da timeline no vídeo</h3>
+        <p>O texto do post traz os 12 links oficiais do GitHub catalogados neste guia. A timeline gráfica do vídeo também menciona alternativas de estúdio na mesma posição:</p>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th>Links oficiais no texto do post (este PDF)</th>
+              <th>Alternativas exibidas na timeline do vídeo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 Storyboard</strong></td>
+              <td>Storyboarder, IP-Adapter, ComfyUI</td>
+              <td>Storyboarder, ControlNet, ComfyUI</td>
+            </tr>
+            <tr>
+              <td><strong>02 Keyframes</strong></td>
+              <td>ToonCrafter, FramePack, Practical-RIFE</td>
+              <td>ToonCrafter, AnimateDiff, Practical-RIFE</td>
+            </tr>
+            <tr>
+              <td><strong>03 Tinta e Cor</strong></td>
+              <td>OpenToonz, anime-segmentation, AniDoc</td>
+              <td>OpenToonz, Krita, AniDoc</td>
+            </tr>
+            <tr>
+              <td><strong>04 Composição</strong></td>
+              <td>Natron, waifu2x, LTX-Video</td>
+              <td>Blender, Real-ESRGAN, Wan2.2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-box" style="margin-bottom:0;">
+        <h3>Post citado pelo autor</h3>
+        <p>Na mesma publicação, Alex cita seu artigo anterior de 22 de dezembro de 2026: <strong>Opus 5.6: How to Build a 3D Motion Factory (Full Course)</strong>, com 7 lições e 20 prompts voltados para pipeline 3D no Blender (<a href="https://x.com/de1lymoon/status/2135367377093050517" target="_blank" rel="noopener" style="color:var(--accent);font-weight:500;">x.com/de1lymoon/status/2135367377093050517</a>).</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
